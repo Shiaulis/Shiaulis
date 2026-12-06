@@ -9,7 +9,6 @@ This file describes the setup; update it in the same commit that changes the set
 ## Fixed by GitHub
 
 - **The name stays `Shiaulis`.** GitHub shows a profile README only from a public repo named exactly like the account, with `README.md` at the root. This is the one repo exempt from the `<product>-<component>` naming rule; never rename it, move the README or make the repo private.
-- The default branch stays `master`.
 
 ## Editing rules
 
@@ -22,5 +21,6 @@ This file describes the setup; update it in the same commit that changes the set
 
 ## Git workflow
 
+- The default branch is `master`. It predates the `main` convention and isn't renamed ad hoc.
 - Push straight to `master`, no PRs: `git pull --rebase`, then push. Never force-push `master`; it keeps linear history.
 - Never create or push tags.
