@@ -17,10 +17,19 @@ This file describes the setup; update it in the same commit that changes the set
 - Keep the facts in line with [telbin.dev](https://telbin.dev) (role, employers, years of experience). The website repo, [Website-telbin.dev](https://github.com/Shiaulis/Website-telbin.dev), is the source: when they differ, the website wins.
 - GitHub strips scripts, styles and most HTML attributes from a profile README. Use plain Markdown.
 - No third-party badges, stats cards, trackers or remote images without the owner's approval.
-- Never commit secrets or personal data (private emails, phone numbers).
 
 ## Git workflow
 
 - The default branch is `master`. It predates the `main` convention and isn't renamed ad hoc.
-- Push straight to `master`, no PRs: `git pull --rebase`, then push. Never force-push `master`; it keeps linear history.
+
+## Shared rules
+
+Copied from [telbin-home](https://github.com/Shiaulis/telbin-home) `AGENTS.md`, where they are kept. Change them there and in every repo's copy together.
+
+- **Linear history.** Push straight to `master`, no PRs: `git pull --rebase`, then push. If the push is rejected, pull --rebase again and push again. Never force-push `master`, and never merge `master` into a branch. PRs that still come in (Crowdin, Dependabot) are squash-merged.
+- **Agents work as `telbin-bot`.** Author each commit as `telbin-bot <361091189+telbin-bot@users.noreply.github.com>` (`git -c user.name=telbin-bot -c user.email=361091189+telbin-bot@users.noreply.github.com commit ...`), never by changing the git config. Push and comment on GitHub with the `telbin-bot` login where the session has it.
+- No new third-party dependencies, CDNs, remote fonts or trackers without the owner's approval.
+- Keep changes scoped to the task. No drive-by refactoring.
+- Never commit secrets or personal data (SSH keys, hostnames from secrets, API keys, Apple ID, private emails, phone numbers).
+- Never mention the owner's Apple Developer account, membership or its status, in any file, commit, PR or comment.
 - Never create or push tags.
